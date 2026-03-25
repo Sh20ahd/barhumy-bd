@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kull sana wnta tyb, barhumy 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --glow: #3d6aad;
+    --accent: #5b8ee0;
+    --light: #a8c4f0;
+    --pale: #d0e4ff;
+    --gold: #c9a96e;
+    --gold2: #e8cc99;
+    --w: #f0f4ff;
+    --wd: rgba(240,244,255,0.72);
+    --wm: rgba(240,244,255,0.38);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--w);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.15rem;
+    line-height: 1.85;
+    overflow-x: hidden;
+  }
+
+  /* static stars */
+  body::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(1.2px 1.2px at  8% 12%, rgba(168,196,240,.55) 0%,transparent 100%),
+      radial-gradient(1px   1px   at 18% 55%, rgba(168,196,240,.40) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 27% 33%, rgba(168,196,240,.50) 0%,transparent 100%),
+      radial-gradient(1px   1px   at 36% 78%, rgba(168,196,240,.35) 0%,transparent 100%),
+      radial-gradient(1.2px 1.2px at 47% 18%, rgba(168,196,240,.55) 0%,transparent 100%),
+      radial-gradient(1px   1px   at 55% 62%, rgba(168,196,240,.30) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 63% 44%, rgba(168,196,240,.45) 0%,transparent 100%),
+      radial-gradient(1px   1px   at 72% 88%, rgba(168,196,240,.40) 0%,transparent 100%),
+      radial-gradient(1.2px 1.2px at 80% 25%, rgba(168,196,240,.50) 0%,transparent 100%),
+      radial-gradient(1px   1px   at 88% 66%, rgba(168,196,240,.35) 0%,transparent 100%),
+      radial-gradient(1.5px 1.5px at 93% 42%, rgba(168,196,240,.45) 0%,transparent 100%),
+      radial-gradient(2px   2px   at 30% 10%, rgba(201,169,110,.35) 0%,transparent 100%),
+      radial-gradient(1px   1px   at 60% 90%, rgba(168,196,240,.40) 0%,transparent 100%),
+      radial-gradient(1.2px 1.2px at 14% 82%, rgba(168,196,240,.45) 0%,transparent 100%);
+  }
+
+  /* nav */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:center; gap:2rem; padding:1.1rem 2rem;
+    background:linear-gradient(180deg,rgba(5,8,16,.96) 0%,transparent 100%);
+    backdrop-filter:blur(10px);
+  }
+  nav a {
+    color:var(--light); text-decoration:none;
+    font-family:'Crimson Pro',serif; font-size:.82rem;
+    letter-spacing:.15em; text-transform:uppercase;
+    opacity:.7; transition:opacity .3s,color .3s;
+  }
+  nav a:hover { opacity:1; color:var(--w); }
+
+  /* sections */
+  section {
+    position:relative; z-index:1;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:7rem 2rem 5rem; text-align:center;
+  }
+  section:nth-child(even) {
+    background:linear-gradient(180deg,transparent,rgba(10,17,35,.75),transparent);
+  }
+  section::after {
+    content:''; position:absolute;
+    bottom:0; left:50%; transform:translateX(-50%);
+    width:100px; height:1px;
+    background:linear-gradient(90deg,transparent,var(--glow),transparent);
+  }
+  .inner { max-width:680px; width:100%; }
+
+  /* home ambient — opacity only */
+  #home { background:radial-gradient(ellipse 80% 55% at 50% 40%,rgba(61,106,173,.14) 0%,transparent 70%); }
+  #home::before {
+    content:''; position:absolute;
+    top:10%; left:50%; transform:translateX(-50%);
+    width:460px; height:460px;
+    background:radial-gradient(circle,rgba(61,106,173,.11) 0%,transparent 70%);
+    pointer-events:none; will-change:opacity;
+    animation:amb 8s ease-in-out infinite;
+  }
+  @keyframes amb { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+  /* one-shot entrance */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(14px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .age-badge {
+    display:inline-block;
+    font-family:'Dancing Script',cursive; font-size:1.1rem;
+    color:var(--gold); letter-spacing:.1em; margin-bottom:1.5rem;
+    opacity:0; animation:fadeUp 1s ease forwards .4s;
+  }
+  h1.hero-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.5rem,6.5vw,4.5rem);
+    font-weight:400; line-height:1.25; color:var(--w);
+    margin-bottom:.5rem;
+    opacity:0; animation:fadeUp 1s ease forwards .7s;
+  }
+  h1.hero-title em { font-style:italic; color:var(--accent); }
+
+  /* heartbeat — scale only, GPU */
+  .heart-divider {
+    display:block; font-size:1.5rem; margin:1.6rem auto;
+    opacity:0; animation:fadeUp 1s ease forwards 1s;
+  }
+  .heart-divider span {
+    display:inline-block; will-change:transform;
+    animation:hb 3s ease-in-out infinite;
+  }
+  @keyframes hb {
+    0%,100%{transform:scale(1)} 14%{transform:scale(1.18)}
+    28%{transform:scale(1)}     42%{transform:scale(1.12)}
+    56%{transform:scale(1)}
+  }
+
+  .hero-text {
+    font-size:1.18rem; line-height:2; color:var(--wd);
+    max-width:540px; margin:0 auto;
+    opacity:0; animation:fadeUp 1s ease forwards 1.3s;
+  }
+
+  /* scroll caret — opacity blink */
+  .scroll-hint {
+    margin-top:3rem; font-size:.73rem;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--glow);
+    opacity:0; animation:fadeUp 1s ease forwards 2.2s;
+  }
+  .scroll-caret {
+    display:block; width:9px; height:9px;
+    border-right:1px solid var(--glow); border-bottom:1px solid var(--glow);
+    transform:rotate(45deg); margin:.7rem auto 0;
+    will-change:opacity; animation:blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:.2} 50%{opacity:.9} }
+
+  /* section text reveals */
+  .section-tag {
+    font-size:.7rem; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:1rem;
+    opacity:0; transition:opacity .9s ease;
+  }
+  h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.9rem,4.5vw,3rem);
+    font-weight:400; color:var(--w); line-height:1.3;
+    margin-bottom:.5rem;
+    opacity:0; transition:opacity .9s ease .15s;
+  }
+  h2 em { color:var(--accent); font-style:italic; }
+  .section-line {
+    width:56px; height:1px;
+    background:linear-gradient(90deg,transparent,var(--glow),transparent);
+    margin:1.5rem auto;
+    opacity:0; transition:opacity .9s ease .25s;
+  }
+  .section-text {
+    color:var(--wd); font-size:1.12rem; line-height:2;
+    max-width:580px; margin:0 auto;
+    opacity:0; transition:opacity .9s ease .35s;
+  }
+  .section-text strong { color:var(--light); font-weight:400; }
+  .stethoscope-icon {
+    font-size:2.8rem; margin-bottom:1rem; display:block;
+    opacity:0; transition:opacity .9s ease;
+  }
+  .future-note {
+    font-family:'Dancing Script',cursive; font-size:1.35rem;
+    color:var(--gold2); margin-top:2rem; display:block; line-height:1.7;
+    opacity:0; transition:opacity .9s ease .5s;
+  }
+  .visible .section-tag,
+  .visible h2,
+  .visible .section-line,
+  .visible .section-text,
+  .visible .stethoscope-icon,
+  .visible .future-note { opacity:1; }
+
+  blockquote {
+    border-left:2px solid var(--glow);
+    padding-left:1.5rem; margin:2rem auto;
+    text-align:left; max-width:460px;
+    font-style:italic; color:var(--pale); font-size:1.1rem;
+  }
+
+  /* letter box */
+  #letter .inner {
+    background:linear-gradient(135deg,rgba(26,42,74,.35),rgba(11,17,32,.55));
+    border:1px solid rgba(61,106,173,.18); border-radius:2px;
+    padding:3rem 3.5rem; position:relative;
+  }
+  #letter .inner::before,
+  #letter .inner::after {
+    content:''; position:absolute;
+    width:18px; height:18px;
+    border-color:var(--glow); border-style:solid; opacity:.4;
+  }
+  #letter .inner::before { top:10px; left:10px; border-width:1px 0 0 1px; }
+  #letter .inner::after  { bottom:10px; right:10px; border-width:0 1px 1px 0; }
+
+  #future {
+    background:radial-gradient(ellipse 55% 45% at 50% 50%,rgba(42,64,112,.18) 0%,transparent 70%);
+  }
+
+  /* buttons */
+  .btn-reveal {
+    display:inline-block; margin-top:2.5rem;
+    padding:.85rem 2.4rem; background:transparent;
+    border:1px solid rgba(91,142,224,.45); color:var(--light);
+    font-family:'Crimson Pro',serif; font-size:1.05rem;
+    letter-spacing:.05em; cursor:pointer;
+    transition:border-color .35s,color .35s,box-shadow .35s;
+  }
+  .btn-reveal:hover {
+    border-color:var(--accent); color:var(--w);
+    box-shadow:0 0 18px rgba(61,106,173,.25);
+  }
+  .btn-love {
+    background:linear-gradient(135deg,rgba(42,64,112,.5),rgba(26,42,74,.7));
+    border-color:rgba(91,142,224,.55);
+  }
+
+  /* reveal boxes */
+  .reveal-box {
+    display:none; margin-top:2rem;
+    padding:2rem 2.5rem;
+    background:linear-gradient(135deg,rgba(11,17,32,.88),rgba(26,42,74,.28));
+    border:1px solid rgba(61,106,173,.14); border-radius:2px;
+    text-align:left; animation:fadeUp .6s ease;
+  }
+  .reveal-box.active { display:block; }
+  .reveal-box h3 {
+    font-family:'Playfair Display',serif; font-size:1.55rem;
+    font-weight:400; color:var(--light);
+    margin-bottom:1.5rem; text-align:center;
+  }
+  .love-list {
+    list-style:none;
+    display:grid; grid-template-columns:1fr 1fr; gap:.5rem 2rem;
+  }
+  .love-list li {
+    color:var(--wd); font-size:.94rem; padding:.28rem 0;
+    border-bottom:1px solid rgba(61,106,173,.07);
+    display:flex; gap:.5rem;
+  }
+  .love-list li::before {
+    content:attr(data-num);
+    color:var(--glow); font-family:'Playfair Display',serif;
+    font-style:italic; font-size:.82rem; min-width:1.4rem; opacity:.65;
+  }
+  .secret-msg {
+    color:var(--pale); font-size:1.1rem;
+    line-height:2; font-style:italic; text-align:center;
+  }
+
+  /* hold button */
+  #hold-zone {
+    position:relative; z-index:1;
+    padding:5rem 2rem 4rem;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .btn-hold {
+    position:relative; padding:1.1rem 3rem;
+    background:transparent;
+    border:1px solid rgba(168,196,240,.28); color:var(--pale);
+    font-family:'Crimson Pro',serif; font-size:1.1rem;
+    cursor:pointer; overflow:hidden; user-select:none;
+    transition:border-color .3s,box-shadow .3s;
+  }
+  .btn-hold:hover { border-color:var(--accent); box-shadow:0 0 14px rgba(61,106,173,.2); }
+  .hold-fill {
+    position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(61,106,173,.35),rgba(91,142,224,.18));
+    transform:scaleX(0); transform-origin:left; will-change:transform;
+  }
+  .btn-hold > span { position:relative; z-index:1; }
+  .hold-message {
+    display:none; margin-top:2rem;
+    max-width:480px; text-align:center;
+    animation:fadeUp .9s ease;
+  }
+  .hold-message.active { display:block; }
+  .hold-message p {
+    color:var(--pale); font-size:1.2rem;
+    line-height:2; font-style:italic;
+  }
+  .big-heart {
+    display:block; font-size:2.4rem; margin-bottom:1rem;
+    will-change:transform; animation:hb 3s ease-in-out infinite;
+  }
+
+  /* ── MUSIC PLAYER ── */
+  .music-bar {
+    position:fixed; bottom:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:center; gap:1.5rem;
+    padding:.9rem 2rem;
+    background:rgba(5,8,16,.96);
+    border-top:1px solid rgba(61,106,173,.2);
+    backdrop-filter:blur(14px);
+  }
+  .music-info {
+    display:flex; align-items:center; gap:.9rem;
+  }
+  .music-dot {
+    width:8px; height:8px; border-radius:50%;
+    background:var(--accent); opacity:.5; will-change:opacity;
+    flex-shrink:0;
+  }
+  .music-dot.on { animation:dpulse 1.4s ease-in-out infinite; }
+  @keyframes dpulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+  .music-text {
+    font-size:.78rem; letter-spacing:.08em;
+    color:var(--light); line-height:1.4;
+  }
+  .music-text span { display:block; color:var(--wm); font-size:.68rem; margin-top:.1rem; }
+
+  .music-btn {
+    padding:.5rem 1.4rem;
+    background:transparent;
+    border:1px solid rgba(91,142,224,.5);
+    color:var(--light);
+    font-family:'Crimson Pro',serif; font-size:.88rem;
+    letter-spacing:.08em; cursor:pointer;
+    transition:all .3s;
+    white-space:nowrap;
+  }
+  .music-btn:hover {
+    background:rgba(61,106,173,.2);
+    border-color:var(--accent); color:var(--w);
+  }
+  .music-btn.playing {
+    background:rgba(61,106,173,.18);
+    border-color:var(--accent); color:var(--w);
+  }
+
+  /* footer has extra padding for music bar */
+  footer {
+    position:relative; z-index:1;
+    text-align:center; padding:2rem 2rem 5rem;
+    color:var(--wm); font-size:.83rem; letter-spacing:.1em;
+    border-top:1px solid rgba(61,106,173,.1);
+  }
+  footer span { color:var(--accent); }
+
+  @media (max-width:600px) {
+    .love-list { grid-template-columns:1fr; }
+    #letter .inner { padding:2rem 1.4rem; }
+    nav { gap:.8rem; flex-wrap:wrap; }
+    nav a { font-size:.67rem; }
+    .music-bar { gap:1rem; padding:.8rem 1rem; }
+    .music-text span { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#story">Our Story</a>
+  <a href="#about">About Him</a>
+  <a href="#letter">Love Letter</a>
+  <a href="#future">Future</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="inner">
+    <span class="age-badge">— twenty eight —</span>
+    <h1 class="hero-title">kull sana wnta tyb,<br><em>barhumy</em> 🤍</h1>
+    <span class="heart-divider"><span>🤍</span></span>
+    <p class="hero-text">
+      Two years ago, my life changed in the most beautiful way because of you.<br><br>
+      Even with the distance, the stress, and everything life puts in our way…<br>
+      I would still choose you. Every time.<br><br>
+      <em style="color:var(--light);">This is a small piece of my heart, made just for you.</em>
+    </p>
+    <div class="scroll-hint">scroll<span class="scroll-caret"></span></div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section id="story">
+  <div class="inner">
+    <p class="section-tag">chapter one</p>
+    <h2>Us, Against <em>Everything</em></h2>
+    <div class="section-line"></div>
+    <p class="section-text">
+      It's been two years of love, patience, and holding on to each other no matter how hard things get.<br><br>
+      We may be far apart, living different days, carrying different stress…<br>
+      but somehow, <strong>we're always side by side where it truly matters.</strong><br><br>
+      And I know one thing for sure:<br>
+      we're going to get through all of this together.
+    </p>
+  </div>
+</section>
+
+<!-- ABOUT HIM -->
+<section id="about">
+  <div class="inner">
+    <p class="section-tag">the man I love</p>
+    <span class="stethoscope-icon">🩺</span>
+    <h2>My Favorite <em>Doctor</em> 🤍</h2>
+    <div class="section-line"></div>
+    <p class="section-text">
+      You spend your days taking care of others, carrying so much responsibility, and still…<br>
+      you find a way to take care of me too.<br><br>
+      You are <strong>strong, kind, and incredibly patient.</strong><br>
+      And no matter how stressful life gets, you are always my safe place.<br><br>
+      <em style="color:var(--light);">I'm so proud of you more than words can ever explain.</em>
+    </p>
+    <button class="btn-reveal" onclick="toggleReveal('list28')">💙 Click here</button>
+    <div class="reveal-box" id="list28">
+      <h3>28 Things I Love About You</h3>
+      <ul class="love-list">
+        <li data-num="01">I love how patient you are with me, even in my hardest moments.</li>
+        <li data-num="02">I love how you always protect me and make me feel safe.</li>
+        <li data-num="03">I love that you are my safe place no matter what.</li>
+        <li data-num="04">I love how hardworking you are as a doctor.</li>
+        <li data-num="05">I love how you never give up, even under stress.</li>
+        <li data-num="06">I love your calm personality.</li>
+        <li data-num="07">I love the way you handle life with strength.</li>
+        <li data-num="08">I love how you always try for us.</li>
+        <li data-num="09">I love how you listen to me.</li>
+        <li data-num="10">I love how you understand me even without words.</li>
+        <li data-num="11">I love your kindness.</li>
+        <li data-num="12">I love your caring heart.</li>
+        <li data-num="13">I love how you make time for me despite your busy life.</li>
+        <li data-num="14">I love your voice.</li>
+        <li data-num="15">I love the way you make me feel loved.</li>
+        <li data-num="16">I love how you calm me down.</li>
+        <li data-num="17">I love how strong you are.</li>
+        <li data-num="18">I love how you stay by my side even from far away.</li>
+        <li data-num="19">I love your ambition.</li>
+        <li data-num="20">I love how you deal with stress.</li>
+        <li data-num="21">I love how you support me.</li>
+        <li data-num="22">I love that I can trust every word you say.</li>
+        <li data-num="23">I love your honesty.</li>
+        <li data-num="24">bhb elt adbk.</li>
+        <li data-num="25">I love that you are mine.</li>
+        <li data-num="26">I love how we face everything together.</li>
+        <li data-num="27">I love that you never leave me alone.</li>
+        <li data-num="28">I love you… for everything you are and everything you do 🤍</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter">
+  <div class="inner">
+    <p class="section-tag">from my heart</p>
+    <h2>What I Wish I Could Tell You<br><em>In Person</em></h2>
+    <div class="section-line"></div>
+    <p class="section-text">
+      I wish I was with you right now.<br>
+      I wish I could celebrate you the way you deserve.<br><br>
+      But until that day comes… I want you to know this:
+    </p>
+    <blockquote>
+      I trust you.<br>
+      I believe in you.<br>
+      And I love you more than anyone else in this world.
+    </blockquote>
+    <p class="section-text">
+      You are my safe place, my comfort, and my home<br>
+      even from miles away.<br><br>
+      And next year… <strong>we won't be celebrating like this.</strong><br>
+      <em style="color:var(--light);">We'll be together. 🤍</em>
+    </p>
+    <button class="btn-reveal btn-love" style="margin-top:2.5rem;" onclick="toggleReveal('secret')">💌 Click if you love me</button>
+    <div class="reveal-box" id="secret">
+      <p class="secret-msg">
+        ana m3ak w msh hsebk abdn 🤍<br><br>
+        3yza ashufk dymn bthawl w ashufk dymn 3yzny…<br>
+        enta aghla w ahm haga f hyaty.<br><br>
+        ana 3yzak m3aya dymn ya barhumy w gmby.<br>
+        ana bhbk ya hbebe awy awy awyyy.<br><br>
+        enta ashtar w ahla hima w doctor fl dunya ya ruhi.<br>
+        ana dymn mbsota bek awy w yarab dymn ashufk angah wahd w ana abaa m3ak.<br><br>
+        w bshg3k dymn w w2fa gmbk ya hbebe.<br>
+        ay haga t3dy w ehna sawa ya hima.<br><br>
+        bs yla baa rbna ykhlene lek kda w afdl bkhodk<br>
+        w t2uly rbna ysbrny w thbny akt bkter hehe 🤍
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="inner">
+    <p class="section-tag">what's coming</p>
+    <h2><em>Next Year…</em></h2>
+    <div class="section-line"></div>
+    <p class="section-text">
+      Next year, there will be no distance.<br>
+      No screens. No waiting.<br><br>
+      Just us.
+    </p>
+    <span class="future-note">And I can't wait for that moment.<br>hahdunk ahdan kter. 🤍</span>
+  </div>
+</section>
+
+<!-- HOLD BUTTON -->
+<div id="hold-zone">
+  <button class="btn-hold" id="holdBtn">
+    <div class="hold-fill" id="holdFill"></div>
+    <span>🤍 Don't just click… hold me</span>
+  </button>
+  <div class="hold-message" id="holdMsg">
+    <span class="big-heart">🤍</span>
+    <p>
+      I wish this was your hand instead…<br><br>
+      I miss you more than I can explain.<br>
+      And no matter how far you are,<br>
+      I still feel you with me in everything.<br><br>
+      <em style="color:var(--light);">Just hold on a little more…<br>we're almost there 🤍</em>
+    </p>
+  </div>
+</div>
+
+<footer>
+  made with all my love &nbsp;·&nbsp; for <span>barhumy</span> &nbsp;·&nbsp; on his 28th 🤍
+</footer>
+
+<!-- MUSIC BAR (pinned bottom) -->
+<div class="music-bar">
+  <div class="music-info">
+    <div class="music-dot" id="mdot"></div>
+    <div class="music-text">
+      مش حبيبي بس — أنغام
+      <span>tap the button to play the song 🎵</span>
+    </div>
+  </div>
+  <button class="music-btn" id="musicBtn" onclick="playMusic()">
+    ♪ Play Song
+  </button>
+</div>
+
+<script>
+/* ── scroll reveals ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('section').forEach(s => io.observe(s));
+
+/* ── reveal boxes ── */
+function toggleReveal(id) {
+  document.getElementById(id).classList.toggle('active');
+}
+
+/* ── hold button ── */
+const holdBtn  = document.getElementById('holdBtn');
+const holdFill = document.getElementById('holdFill');
+const holdMsg  = document.getElementById('holdMsg');
+let holdTimer = null, holdPct = 0, isHolding = false;
+
+function startHold() {
+  if (isHolding) return;
+  isHolding = true; holdPct = 0;
+  holdTimer = setInterval(() => {
+    holdPct = Math.min(holdPct + 1.8, 100);
+    holdFill.style.transform = `scaleX(${holdPct / 100})`;
+    if (holdPct >= 100) {
+      clearInterval(holdTimer);
+      holdMsg.classList.add('active');
+      holdBtn.style.opacity = '.45';
+      holdBtn.style.pointerEvents = 'none';
+    }
+  }, 25);
+}
+function endHold() {
+  if (!isHolding) return;
+  isHolding = false;
+  if (holdPct < 100) {
+    clearInterval(holdTimer);
+    holdPct = 0;
+    holdFill.style.transform = 'scaleX(0)';
+  }
+}
+holdBtn.addEventListener('mousedown',  startHold);
+holdBtn.addEventListener('touchstart', e => { e.preventDefault(); startHold(); }, { passive: false });
+holdBtn.addEventListener('mouseup',    endHold);
+holdBtn.addEventListener('mouseleave', endHold);
+holdBtn.addEventListener('touchend',   endHold);
+
+/* ── music ──
+   Opens YouTube in a new tab — the ONLY method guaranteed to work
+   in any browser/device without being blocked.
+   Video: أنغام - مش حبيبي بس (Official Audio) from Angham's channel
+*/
+let musicOpened = false;
+function playMusic() {
+  const btn  = document.getElementById('musicBtn');
+  const dot  = document.getElementById('mdot');
+  const info = document.querySelector('.music-text span');
+
+  // Open the official YouTube video
+  window.open('https://www.youtube.com/watch?v=B7za5tKEX4A', '_blank');
+
+  musicOpened = true;
+  btn.textContent = '♪ Now Playing';
+  btn.classList.add('playing');
+  dot.classList.add('on');
+  info.textContent = 'YouTube opened — enjoy the music 🎵';
+}
+</script>
+</body>
+</html>
